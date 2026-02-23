@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Aileron:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 17, 16, 16;
+  --background-rgb: 218, 192, 167;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+  font-family: 'Aileron', sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #DAC0A7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(transparent, #E2581A);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(transparent, #B84615);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.animate-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-primary {
+  @apply bg-primary-500 text-white px-6 py-3 font-medium transition-all duration-300 hover:bg-primary-600;
+}
+
+.btn-secondary {
+  @apply bg-accent-500 text-white px-6 py-3 font-medium transition-all duration-300 hover:bg-accent-600;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+}
+
+.gradient-cream {
+  background: linear-gradient(135deg, #F0EDEA 0%, #E0DBD6 100%);
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
